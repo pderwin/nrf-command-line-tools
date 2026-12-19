@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>nrfutil-device documentation</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main>
+<header id="title-block-header">
+<h1 class="title">nrfutil-device documentation</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#device">device</a>
+<ul>
+<li><a href="#syntax">Syntax</a>
+<ul>
+<li><a href="#traits">Traits</a></li>
+<li><a href="#detection-options">Detection options</a></li>
+</ul></li>
+<li><a href="#basic-usage-examples">Basic usage examples</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="device">device</h1>
+<p>Use the <code>nrfutil device</code> command to perform a series of device operations, such as listing connected devices or programming them. The tool is meant for use with Nordic Semiconductor Development Kits (DKs), prototyping platforms, and dongles.</p>
+<p>See the <a href="https://docs.nordicsemi.com/bundle/nrfutil/page/nrfutil-device/nrfutil-device.html">device</a> command section on the TechDocs platform for complete documentation.</p>
+<p><strong>Note:</strong> If you are working on Linux, you need <a href="https://docs.nordicsemi.com/bundle/nrfutil/page/guides/installing.html">nrf-udev installed</a> to use the <code>device</code> command. You can also check the installation rules by running <code>nrfutil device --help-install-udev-rules</code> after you have <a href="https://docs.nordicsemi.com/bundle/nrfutil/page/guides/installing_commands.html">installed the device command</a>.</p>
+<h2 id="syntax">Syntax</h2>
+<!-- insert command list device: * [no-experimental] -->
+<p>This list does not include experimental commands. To see the complete list of subcommands and available options, run <code>nrfutil device --help</code>.</p>
+<h3 id="traits">Traits</h3>
+<p>A device trait is a general property or capability a device has. All devices are annotated with traits, which are used to determine whether a device supports a given device operation or programming method.</p>
+<p>Examples:</p>
+<ul>
+<li><code>mcuboot</code> trait: The device has support for programming over MCUboot.</li>
+<li><code>jlink</code> trait: The device has a J-Link probe and supports operations like <code>erase</code>, <code>recover</code>, …</li>
+<li><code>serialPorts</code> trait: The device has serial ports.</li>
+</ul>
+<p>See the help for <code>--traits</code> (for example in <code>nrfutil device list --help</code>) for the full list of available traits and their descriptions.</p>
+<h3 id="detection-options">Detection options</h3>
+<p>Detection options are flags available for the <code>device</code> command and its subcommands.<br/> You can use detection options to specify how nRF Util commands should behave when interacting with a device, for example to narrow down the results of a command.</p>
+<p>The following table lists the detection options available for the <code>device</code> command and its subcommands:</p>
+<ul>
+<li><code>--family</code>: Set the expected device family for the automatic device detection.<br/> For example, if you use <code>--family nrf52</code> with the <code>nrfutil device program</code> command, the command will return an error if the connected device does not belong to the nRF52 Series family.</li>
+<li><code>--x-sdfw-variant</code> (nRF54H20 only): Indicate to nRF Util the Secure Domain Firmware (SDFW) variant that is running on the nRF54H20 device.<br/> By default, nRF Util assumes that the device is running the IronSide Secure Enclave. If the device is running a different variant, for example SUIT, you can use the command <code>nrfutil device recover --x-sdfw-variant suit</code> to inform nRF Util about this. You can also set the dedicated <a href="../guides/environment_variables.md#device-command"><code>NRFUTIL_DEVICE_SDFW_VARIANT</code> environment variable</a> for a permanent override. This affects nRF Util’s behavior when recovering the nRF54H20 device.</li>
+<li><code>--x-force-device</code>: Override automatic device identification with a device name from the internal database.<br/> The option is case-insensitive. It ignores hardware registers used for automatic detection. Use it only when automatic identification fails and you are certain the name matches the connected device. A mismatch can brick the device.<br/> For example <code>nrfutil device recover --x-force-device nRF54H20</code> selects the latest known hardware revision for nRF54H20, skips reading the hardware registers normally used to identify the device, and runs the recovery operation.</li>
+</ul>
+<h2 id="basic-usage-examples">Basic usage examples</h2>
+<p>Here are some basic usage examples of the <code>device</code> command:</p>
+<ul>
+<li><p>Check the version information for your installed device command. This also shows your installed J-Link version:</p>
+<pre><code>nrfutil device --version</code></pre>
+<p>Output example: <!-- validate command: skip next --> ``` nrfutil-device 2.19.4 (ae7891d 2026-06-30) commit-hash: ae7891dd1b346c405d104061a4f18a8f4f897635 commit-date: 2026-06-30 host: x86_64-pc-windows-msvc build-timestamp: 2026-06-30T13:57:36.795385810Z classification: nrf-external</p>
+<p>Detected SEGGER J-Link version: JLink_V9.24a ```</p></li>
+<li><p>List all devices connected to the computer:</p>
+<pre><code>nrfutil device list</code></pre>
+<p>Output example for a device with the <code>1050263579</code> serial number: ``` 1050263579 Product J-Link Board version PCA10056 Ports COM3, vcom: 0 COM4, vcom: 1 Traits devkit, jlink, seggerUsb, serialPorts, usb</p>
+<p>Found 1 supported device ```</p></li>
+<li><p>List all devices with a SEGGER J-Link on-board debugger:</p>
+<pre><code>nrfutil device list --traits seggerUsb</code></pre></li>
+<li><p>Program the device with the serial number <code>1050263579</code>:</p>
+<pre><code>nrfutil device program --serial-number 1050263579 --firmware path_to_some_firmware.hex</code></pre></li>
+<li><p>Program all devices with a Nordic DFU trigger interface:</p>
+<pre><code>nrfutil device program --traits nordicDfu --firmware path_to_some_dfu_package.zip</code></pre></li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+#compdef nrfutil
+
+# Copyright (c) 2022 Nordic Semiconductor ASA
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+
+# References
+# - man zshcompwid
+
+_nrfutil_completion() {
+  # Start the completion server (it'll exit if one is already running)
+  # &! is special zsh syntax to say 'disown' the process. It seems to help with
+  # not having the job id printed which interferes with the completion text.
+  #
+  # NRFUTIL_IGNORE_MISSING_SUBCOMMAND means that nrfutil doesn't error if the
+  # completion subcommand isn't available which might happen if the user has
+  # uninstalled completion but still has an active shell
+  NRFUTIL_IGNORE_MISSING_SUBCOMMAND=true nrfutil completion server start &!;
+
+  suggestions=("${(@f)$(NRFUTIL_IGNORE_MISSING_SUBCOMMAND=true nrfutil completion query zsh $(($CURRENT - 1)) -- $words)}")
+
+  # Check that the first element array isn't an empty string (which is what we get in the failure case)
+  if [ "${suggestions[1]}" != "" ]; then
+    # Suggestions will have the format:
+    #
+    #  number of sections
+    #  number of entries in the first section
+    #  display type of the first section
+    #  display string for entry 1
+    #  display string for entry 2
+    #  ...
+    #  value string for entry 1
+    #  value string for entry 2
+    #  ...
+    #  number of entries in the second section
+    #  display type of the second section
+    #  display string for entry 1
+    #  ...
+    #
+    # We parse this list by iterating over the sections and consuming each one in
+    # turn using array range indexing to extract the next chunk of the suggestion
+    # list and then using 'shift' to remove it from the suggestions to clear the
+    # way to reach the rest
+    section_count="${suggestions[1]}"
+    shift suggestions
+
+    # Only continue if there are sections to process (as the zsh for-loop will
+    # run once given 0..0 or 1..0)
+    if [ $section_count -gt 0 ]; then
+      # For each section we extract the length and display mode and add the suggestions
+      for i in {1..${section_count}};
+      do
+        section_length="${suggestions[1]}"
+        display_mode="${suggestions[2]}"
+
+        shift 2 suggestions
+
+        suggestion_display_strings=(${suggestions[@]:0:${section_length}})
+        shift $section_length suggestions
+
+        suggestion_value_strings=(${suggestions[@]:0:${section_length}})
+        shift $section_length suggestions
+
+        # -U don't perform any filtering in the shell - assume that all
+        #    suggestions provided will be valid
+        # -d provides display strings for the values
+        # -l displays matches one-per-line which is useful if we have help text
+        # -f indicates that matches are treated as if they could be filenames
+        # -J declares a group for the matches - this stops all the separate
+        #    sections being mixed together. We name after the current index as
+        #    the name does not seem to be displayed
+        if [ "$display_mode" = "one-per-line" ]; then
+            compadd -U -J $i -f -l -d suggestion_display_strings -- $suggestion_value_strings
+        else
+            compadd -U -J $i -f -d suggestion_display_strings -- $suggestion_value_strings
+        fi
+      done
+    fi
+  fi
+}
+
+_nrfutil_completion "$@"

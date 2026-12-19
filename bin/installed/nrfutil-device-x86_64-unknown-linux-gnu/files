@@ -1,0 +1,11 @@
+Filepath,Checksum
+../../share/doc/nrfutil-device/html/style.css,9cea7f0c48f41a6deec954a1ca9fd01e834ff097d3555f366ea5243ae15328f8
+../../share/doc/nrfutil-device/html/index.html,5a94dec0a673408c6be7700425010c780c6450d11745dae7ed7712f265b2316c
+../../share/doc/nrfutil-device/md/index.md,3893b805b384f5c9e9077dfdb70d1aff3393e4b32b033f07b52fcc5c2f99e362
+../../share/nrfutil-device/udev/rules.d/99-mm-nrf-blacklist.rules,98b8aa6172456f08f0f2aa275739b2eaf134455093989c13ba5cc34568a2154a
+../../share/nrfutil-device/udev/rules.d/71-nrf.rules,b3c051b18fe02a1fcdf2673aaad447b216366aeabae005768b92f8ae9dae5eac
+../../share/nrfutil-device/sbom.gzip,8ca09a7391a89240f4808df43e6f49ff888b61ecf61581976e471f953b57f5b4
+../../share/nrfutil-device/licenses.json,5ac2bc6ceee08dc0f612a2a43d64982bffe1cb0db59c35b26c76df4ea66572aa
+../../lib/nrfutil-device/plugin-probe-worker,0a3e7d6db2f904659846bce34cd76ead91c12f225588deee274af754212fbab5
+../../bin/nrfutil-device,67c48422f4aa286bfbd4034216c03dc4d3db54a39db2a93b5787e6f664118994
+manifest.json,dd381a45e40861b8807aec51d8b66e78a716392015f66ceacccdee916ca8ac9e

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>nrfutil-core documentation</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main>
+<header id="title-block-header">
+<h1 class="title">nrfutil-core documentation</h1>
+</header>
+<nav id="TOC">
+<ul>
+<li><a href="#nrf-util-quick-guide">nRF Util quick guide</a><ul>
+<li><a href="#syntax">Syntax</a></li>
+<li><a href="#basic-usage">Basic usage</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="nrf-util-quick-guide">nRF Util quick guide</h1>
+<p>nRF Util is the unified command line utility for Nordic products.</p>
+<p>nRF Util’s <code>core</code> module provides the framework and integration for all commands supported in the utility. For more information, see the <a href="https://docs.nordicsemi.com/r/bundle/nrfutil/page/readme.html/distribution-model">Distribution model</a> page in the nRF Util documentation.</p>
+<h2 id="syntax">Syntax</h2>
+<!-- insert command list core: * -->
+<!-- insert flags table: core -->
+<p>To see the complete list of subcommands and available options, run <code>nrfutil --help</code>.</p>
+<h2 id="basic-usage">Basic usage</h2>
+<p>Device and tooling features are delivered as installable commands from the central package registry. Each command provides its own set of command line options and features. For step-by-step guides, see <a href="https://docs.nordicsemi.com/r/bundle/nrfutil/page/guides/getting_started.html">Basic commands and help</a> and <a href="https://docs.nordicsemi.com/r/bundle/nrfutil/page/guides/installing_commands.html">Installing and upgrading nRF Util commands</a>.</p>
+<ul>
+<li><p>List commands available for installation with <code>nrfutil search</code>:</p>
+<pre><code>nrfutil search</code></pre></li>
+<li><p>Install a command (for example, <code>device</code>) with <code>nrfutil install</code>:</p>
+<pre><code>nrfutil install device</code></pre>
+<p>To run a command you have installed, run <code>nrfutil &lt;name_of_command&gt;</code> (in this case, <code>nrfutil device</code>).</p></li>
+<li><p>Upgrade the nRF Util core module with <code>nrfutil self-upgrade</code>:</p>
+<pre><code>nrfutil self-upgrade</code></pre></li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Filepath,Checksum
+../../bin/nrfutil-completion,8c6e29611e6466d5754ca6663559127a9f14049f694bbd49b8d68348d00ccb56
+../../share/nrfutil-completion/scripts/bash/setup.bash,a5ef2f68cf3a4e3d654aa254a4bbf7b414cba0d3bbf9798ea5a5c1ff2e944bfa
+../../share/nrfutil-completion/scripts/zsh/_nrfutil,ee958e6f8883d890cb6a2452763786cea3ee3586690477a36281881257023c1e
+../../share/nrfutil-completion/scripts/zsh/setup.zsh,b2d1515924022f1b4bc28f15fab9b1ea466bed352f392b861e7184f4b24ef3d5
+../../share/nrfutil-completion/scripts/powershell/Nrfutil/Nrfutil.psm1,ad8f8417550f9111cd582f3dfa15e820a5186ba60e7dfaff68631caceeeb9b50
+../../share/nrfutil-completion/scripts/powershell/setup.ps1,4f0b998b0677e4e8ce147c98851000e793e37c65f9236b218f891b4fafceee7f
+../../share/nrfutil-completion/LICENSE,d48bcea7ae415583f83aea0a810d5cad04f3de01feddaf5378b3511cb8d9660b
+manifest.json,88c7fe9be3c785b2397b4b607f37a202dd52a23c4ae715fa4103c78aaad64074

@@ -1,0 +1,8 @@
+Filepath,Checksum
+../../share/nrfutil-core/sbom.gzip,7106ec97c2393fd2903db29f2bde91c26433778ebca44c53f9fa285df7c89520
+../../share/nrfutil-core/licenses.json,f1148b88d1e207ee6732cb63dbdf45f67513a99a0bbecaa396eb91d8a56ed033
+../../share/doc/nrfutil-core/html/style.css,9cea7f0c48f41a6deec954a1ca9fd01e834ff097d3555f366ea5243ae15328f8
+../../share/doc/nrfutil-core/html/index.html,a522c8da01b70e43f8312d686140443ff0c416c0eec21d572776c703be5b8d02
+../../share/doc/nrfutil-core/md/index.md,81bb05ccff7748619f237dd8d99a7da583993bc04021983e0939cf948ccd1892
+../../bin/nrfutil,0bce098eb5c23c4f92dbe20e0680454ab56814e625a434ec78dbdcf583d8f1c9
+manifest.json,2a5e6a04480c3416b5ab67b5a5f42cfa1406235524f0cc887610c9d5ba5995c7
